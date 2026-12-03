@@ -1,0 +1,19 @@
+services:
+  backend:
+    build: ./backend
+    image: quizmaster-backend:latest
+    container_name: quizmaster-backend
+    restart: unless-stopped
+    environment:
+      - PORT=5000
+
+  frontend:
+    build: ./frontend
+    image: quizmaster-frontend:latest
+    container_name: quizmaster-frontend
+    # 8081 on the host (Jenkins already uses 8080 by default)
+    ports:
+      - "8081:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
